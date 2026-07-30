@@ -1,0 +1,2 @@
+import type { StreamEvent } from '../streaming/events.js';
+export function renderStreamEvent(event: StreamEvent): string { if (event.type === 'status') return event.message; if (event.type === 'service-result') return `${event.service}: ${event.count} normalized result(s)`; if (event.type === 'service-error') return `Unable to retrieve ${event.service} right now.`; if (event.type === 'context') return `Context ready for ${event.context.request.destination}`; return event.itinerary.title; }
