@@ -1,15 +1,39 @@
 {
-  "name": "sol-travel-assistant-v2",
-  "version": "1.0.0",
+  "name": "aria-ai-travel-planner",
+  "version": "2.0.0",
   "private": true,
-  "description": "Standalone Sol AI travel companion with Playwright smoke checks.",
+  "description": "Production-ready hybrid conversational AI travel planner for flights, hotels, activities, and itinerary planning.",
   "scripts": {
-    "serve": "python3 -m http.server 8000",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test:unit": "node tests/unit-check.js",
     "test:static": "node tests/static-check.js",
     "test:browser": "playwright test",
-    "test": "npm run test:static && npm run test:browser"
+    "test": "npm run test:unit && npm run test:static && npm run test:browser"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.59.16",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.11.11",
+    "lucide-react": "^0.468.0",
+    "next": "^15.0.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.5.4"
   },
   "devDependencies": {
-    "@playwright/test": "^1.54.2"
+    "@playwright/test": "^1.54.2",
+    "@types/node": "^22.9.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.15.0",
+    "eslint-config-next": "^15.0.3",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3"
   }
 }

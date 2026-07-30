@@ -1,0 +1,10 @@
+const { readFileSync } = require('node:fs');
+const assert = require('node:assert/strict');
+const files = ['src/features/conversation/engine.ts','src/features/itinerary/planner.ts','src/mcp/server.ts'];
+const combined = files.map(file => readFileSync(file, 'utf8')).join('\n');
+assert.match(combined, /initialConversation/);
+assert.match(combined, /planItinerary/);
+assert.match(combined, /regenerateDay/);
+assert.match(combined, /search_flights/);
+assert.match(combined, /visa_information/);
+console.log('unit architecture checks passed');

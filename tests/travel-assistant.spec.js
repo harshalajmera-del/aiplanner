@@ -1,15 +1,12 @@
 const { test, expect } = require('@playwright/test');
 
-test('loads Sol assistant and starts guided planning', async ({ page }) => {
-  await page.goto('/enhanced-travel-assistant.html');
-  await expect(page.getByText('Sol Travel Companion')).toBeVisible();
-  await expect(page.getByText('Which country are you dreaming of visiting?')).toBeVisible();
+test('Aria starts uncluttered and narrows a broad destination', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText("I'm Aria.")).toBeVisible();
+  await expect(page.getByText('Trip workspace appears after you start chatting')).toBeVisible();
+  await expect(page.getByText('Draft itinerary')).toHaveCount(0);
 
-  await page.getByLabel('Message').fill('I want to visit Portugal');
-  await page.getByRole('button', { name: '➤' }).click();
-
-  await expect(page.getByRole('button', { name: /Lisbon/ })).toBeVisible();
-  await page.getByRole('button', { name: /Lisbon/ }).click();
-  await expect(page.getByText(/When are you planning to travel/)).toBeVisible();
-  await expect(page.locator('#summaryDestination')).toHaveText('Lisbon');
+  await page.getByLabel('Message Aria').fill('Portugal');
+  await page.getByRole('button', { name: 'Send' }).click();
+  await expect(page.getByRole('button', { name: 'Lisbon' })).toBeVisible();
 });
