@@ -2,10 +2,17 @@ const { readFileSync, existsSync } = require('node:fs');
 const assert = require('node:assert/strict');
 
 assert.ok(existsSync('src/app/page.tsx'));
+assert.ok(existsSync('src/app/ClientPage.tsx'));
 assert.ok(existsSync('src/components/conversation/AriaConversation.tsx'));
 assert.ok(existsSync('src/mcp/server.ts'));
+const shell = readFileSync('src/app/page.tsx', 'utf8');
+const clientPage = readFileSync('src/app/ClientPage.tsx', 'utf8');
 const page = readFileSync('src/components/conversation/AriaConversation.tsx', 'utf8');
 const engine = readFileSync('src/features/conversation/engine.ts', 'utf8');
+assert.match(shell, /import ClientPage from '\.\/ClientPage'/);
+assert.doesNotMatch(shell, /next\/dynamic/);
+assert.match(clientPage, /'use client'/);
+assert.match(clientPage, /ssr: false/);
 assert.match(engine, /I'm Aria/);
 assert.match(engine, /Book Flight/);
 assert.match(page, /OpenStreetMap/);
