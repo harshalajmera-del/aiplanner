@@ -1,0 +1,5 @@
+import type { VisaProvider, ProviderCallOptions, ProviderConfig } from '../contracts.js';
+import type { NormalizedVisa, TravelRequest } from '../../types/travel.js';
+import { visa } from '../mockData.js';
+import { CircuitBreaker, assertNotAborted, resilient } from '../resilience.js';
+export class MockVisaProvider implements VisaProvider { readonly config = { name: 'VisaRulesCompatible', timeoutMs: 1500, retries: 2, backoffMs: 50, failureThreshold: 3 }; private readonly breaker = new CircuitBreaker(3, 30000); requirements(request: TravelRequest, options: ProviderCallOptions): Promise<NormalizedVisa> { return resilient(this.config, this.breaker, options.signal, async signal => { assertNotAborted(signal); return visa(this.config.name, request); }); } passportRules(request: TravelRequest, options: ProviderCallOptions): Promise<readonly string[]> { return this.requirements(request, options).then(v => v.passportRules); } entryRestrictions(request: TravelRequest, options: ProviderCallOptions): Promise<readonly string[]> { return this.requirements(request, options).then(v => v.entryRestrictions); } }
