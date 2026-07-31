@@ -1,0 +1,4 @@
+import type { CurrencyProvider, ProviderCallOptions, ProviderConfig } from '../contracts.js';
+import type { NormalizedCurrency } from '../../types/travel.js';
+import { CircuitBreaker, assertNotAborted, resilient } from '../resilience.js';
+export class MockCurrencyProvider implements CurrencyProvider { readonly config = { name: 'CurrencyCompatible', timeoutMs: 1500, retries: 2, backoffMs: 50, failureThreshold: 3 }; private readonly breaker = new CircuitBreaker(3, 30000); exchangeRate(base: string, quote: string, options: ProviderCallOptions): Promise<NormalizedCurrency> { return resilient(this.config, this.breaker, options.signal, async signal => { assertNotAborted(signal); return { provider: this.config.name, base, quote, rate: base === quote ? 1 : 0, asOf: new Date().toISOString() }; }); } convert(_amount: number, base: string, quote: string, options: ProviderCallOptions): Promise<NormalizedCurrency> { return this.exchangeRate(base, quote, options); } }
