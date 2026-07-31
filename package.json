@@ -1,15 +1,21 @@
 {
   "name": "sol-travel-assistant-v2",
-  "version": "1.0.0",
   "private": true,
-  "description": "Standalone Sol AI travel companion with Playwright smoke checks.",
   "scripts": {
-    "serve": "python3 -m http.server 8000",
-    "test:static": "node tests/static-check.js",
-    "test:browser": "playwright test",
-    "test": "npm run test:static && npm run test:browser"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "^15",
+    "react": "^19",
+    "react-dom": "^19"
   },
   "devDependencies": {
-    "@playwright/test": "^1.54.2"
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
   }
 }
